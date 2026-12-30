@@ -9,6 +9,7 @@ This project explores the IBM Telco Customer Churn dataset to identify key facto
 - Analyze customer behavior to uncover churn patterns
 - Engineer features to improve model performance
 - Train a classification model to predict churn risk
+- Group customers into segments with K-means and compare their churn rates
 - Evaluate it honestly: split before resampling, tune the threshold without touching the test set, and compare against baselines
 
 ---
@@ -63,6 +64,12 @@ Key features include:
 - Test set used once; compared against a majority-class and a logistic-regression baseline
 - Implemented in sections 8–9 of `churn_prediction.ipynb`
 
+### 4️⃣ Customer Segments – K-means (unsupervised)
+- Grouped the same 7,032 customers by tenure, monthly charges and number of add-on services (scaled)
+- Left `Churn` out of the grouping, then compared churn rates afterwards
+- Tested 2 to 8 groups with silhouette scores and five extra random starts per setting
+- Implemented in section 10 of `churn_prediction.ipynb`
+
 > **Correction note:** an earlier version of this notebook applied SMOTEENN to the full dataset *before* the train-test split. Synthetic and cleaned rows leaked into the test set, which inflated the reported accuracy/F1 (~95%). Those figures are not valid estimates of real-world performance and have been replaced by the results below.
 
 ## 📊 Key Results (held-out test set, n = 2,110; 561 churners)
@@ -78,3 +85,16 @@ Key features include:
 | Highest-churn segments (from EDA) | Month-to-month contracts, short tenure, higher monthly charges, fiber optic, electronic check |
 | Insight | Short-tenure users on month-to-month contracts with high bills are most likely to churn |
 | Model takeaway | Random Forest is no better than logistic regression on this dataset; recall of ~0.74 comes at ~0.54 precision |
+
+### Customer segments (K-means, 4 groups)
+
+| Segment | Customers | Mean tenure (months) | Mean monthly charge | Churn rate | Share of all churners |
+|---|---|---|---|---|---|
+| Newer, high spend | 2,365 | 15.1 | 77.61 | 47.5% | 60.1% |
+| Newer, low spend | 1,499 | 10.0 | 29.66 | 24.5% | 19.6% |
+| Long-standing, high spend | 2,165 | 56.8 | 90.52 | 15.4% | 17.9% |
+| Long-standing, low spend | 1,003 | 54.2 | 31.60 | 4.4% | 2.4% |
+
+- **Finding:** newer, high-spend customers are 34% of the base but 60% of churners.
+- **Why 4 groups:** 2 groups had a slightly higher silhouette (0.416 vs 0.404) but only separated light users from heavy users. Four groups were stable across random starts (lowest agreement 0.997).
+- **Limits:** a silhouette near 0.4 means the groups overlap at the edges. The churn rates describe each group; they don't show what causes churn.
