@@ -98,3 +98,10 @@ Key features include:
 - **Finding:** newer, high-spend customers are 34% of the base but 60% of churners.
 - **Why 4 groups:** 2 groups had a slightly higher silhouette (0.416 vs 0.404) but only separated light users from heavy users. Four groups were stable across random starts (lowest agreement 0.997).
 - **Limits:** a silhouette near 0.4 means the groups overlap at the edges. The churn rates describe each group; they don't show what causes churn.
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+jupyter notebook churn_prediction.ipynb
+```
